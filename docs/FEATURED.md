@@ -17,6 +17,8 @@ the card renders without one; the generator fails if a named file is missing.
 
 | Date | Outlet | Title | Link | Image | What they said |
 |---|---|---|---|---|---|
+| 2026-12-11 | 1LAB (Facebook, Vietnamese) | Trợ lý giọng nói chạy hoàn toàn offline trên ESP32-S3 giá 20 USD — không cloud, không thuê bao | https://www.facebook.com/61597412390321/posts/122097936651580413/ | featured/fb_1lab.jpg | A small Vietnamese maker page's post that gets the details right (the Freenove board, Hey Ivy, the 19.7-million-parameter model at five to six tokens a second, Wi-Fi only for the clock) and asks readers whether they want a Vietnamese-speaking version. |
+| 2026-12-07 | ESP32 Projects (esp32projects.net) | Ivy AI for ESP32-S3 | https://esp32projects.net/projects/github-iamankushpandit-esp-ai/ | featured/esp32projects.jpg | A project-directory entry that prices the build at about 38 dollars, a Freenove FNK0104B kit plus a microSD card, though it lists Arduino as a framework and files Ivy under Wi-Fi projects. |
 | 2026-11-02 | Somos Supremos (Facebook, Spanish) | Un chip de unos 20 dólares que escucha, piensa y te contesta con voz… sin internet | https://www.facebook.com/61550254134555/videos/un-chip-de-unos-20-d%C3%B3lares-que-escucha-piensa-y-te-contesta-con-voz-sin-internet/2234183217443510/ | featured/fb_somossupremos.jpg | A Spanish-language tech page's short video, with 2.7 thousand views, that is upfront about the catch: about fifteen seconds a turn, English only, simple questions. |
 | 2026-10-30 | Mattie's Briefs (Matt Carpenter) | Edge AI & Voice Digest — 30 Oct 2026 | https://mattcarpenter.com/briefings/#b-202610300936 | featured/mattcarp.jpg | An automated daily briefing on Matt Carpenter's site gives Ivy a paragraph and calls the whole listen-think-speak loop on one cheap chip the lowest floor yet for an always-on companion. |
 | 2026-10-28 | The AI Vibe | Three ESP32 Builds Show How Far On-Device AI Has Come in a Week | https://theaivibe.org/edge/three-esp32-builds-show-how-far-on-device-ai-has-come-in-a-week-2026-10-28 | featured/aivibe.jpg | Prateek Singh's edge-AI dispatch gives Ivy one of its three sections, as proof of how much now runs on one chip, and stays cautious because nobody outside the project has verified the numbers. |
@@ -46,8 +48,9 @@ the card renders without one; the generator fails if a named file is missing.
 Adafruit and Reddit put a bot check in front of any automated browser, so
 those two were captured by hand from a signed-in browser and cropped to the
 article column. The X and Instagram captures are the logged-out view of the
-post, cropped to the post itself. The Facebook capture is the logged-out view,
-cropped to the video above Facebook's sign-in box.
+post, cropped to the post itself. The Facebook captures are the logged-out
+view: Somos Supremos cropped to the video above Facebook's sign-in box, 1LAB
+with the sign-in box hidden before the screenshot.
 
 ## Derived work
 
