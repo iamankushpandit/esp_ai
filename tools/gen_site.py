@@ -255,6 +255,56 @@ TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
         "eighty", "ninety")
 
 
+# The website's visit counter, as on the Braino site: the site code of the
+# GoatCounter account, the `<code>` in https://<code>.goatcounter.com. It
+# counts page views and presses of the flash button -- on the website, never
+# on the device, which has no code path to the network beyond NTP.
+#
+# Empty means no counter: no script is emitted and the Privacy tab says the
+# page fetches nothing on load. Setting it turns on the script and the
+# Privacy sentence that describes it, together, so the page cannot carry a
+# counter it does not admit to, or admit to one it does not carry.
+GOATCOUNTER_CODE = "ivyai"
+
+
+def goatcounter_code():
+    code = GOATCOUNTER_CODE.strip()
+    if code and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", code):
+        die("GOATCOUNTER_CODE %r is not a GoatCounter site code "
+            "(lower-case letters, digits and hyphens)" % code)
+    return code
+
+
+def counter_script():
+    """The GoatCounter tag for <head>, or nothing while no code is set."""
+    code = goatcounter_code()
+    if not code:
+        return ""
+    return ('<script data-goatcounter="https://%s.goatcounter.com/count" '
+            'async src="//gc.zgo.at/count.js"></script>' % code)
+
+
+def counter_privacy():
+    """The "This page" card's sentence about the page's own requests."""
+    if not goatcounter_code():
+        return ("No analytics, no cookies, no fonts from anybody else.\n"
+                "      On load it fetches nothing; opening Install loads the "
+                "flashing tool.")
+    return ("No cookies, no fonts from anybody else.\n"
+            "      On load it fetches one thing: GoatCounter's script, which "
+            "counts the visit\n      and any press of the flash button, with "
+            "nothing about who you are.\n      Opening Install loads the "
+            "flashing tool.")
+
+
+def counter_click(name):
+    """The attribute that makes GoatCounter count a click as the event
+    `name`. Inert while no counter is set."""
+    if not goatcounter_code():
+        return ""
+    return ' data-goatcounter-click="%s"' % html.escape(name)
+
+
 def num_word(n):
     """Spelled out, because these appear mid-sentence.
 
@@ -726,6 +776,9 @@ def main():
     page = template
     for key, value in (
         ("{{VERSION}}", version()),
+        ("{{COUNTER_SCRIPT}}", counter_script()),
+        ("{{COUNTER_PRIVACY}}", counter_privacy()),
+        ("{{FLASH_CLICK}}", counter_click("install-firmware")),
         ("{{BUILT}}", built_date()),
         ("{{REPO}}", args.repo),
         ("{{TOK_S}}", tok_s_readme),
