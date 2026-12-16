@@ -23,9 +23,11 @@
   hand-maintained copy of a measurement is a measurement that will be wrong and
   cannot say so.
 
-  No framework, no build step beyond string substitution, no analytics, no
-  cookies, no fonts from anybody else. On load this page fetches nothing at
-  all; the Install tab loads esp-web-tools only when opened.
+  No framework, no build step beyond string substitution, no cookies, no
+  fonts from anybody else. The one piece of analytics is the GoatCounter visit
+  counter that GOATCOUNTER_CODE in tools/gen_site.py switches on, together
+  with the Privacy sentence that admits to it. The Install tab loads
+  esp-web-tools only when opened.
 -->
 <html lang="en">
 <head>
@@ -299,6 +301,7 @@ footer a{color:var(--ink-soft)}
   @keyframes fade{from{opacity:0; transform:translateY(4px)}to{opacity:1}}
 }
 </style>
+{{COUNTER_SCRIPT}}
 </head>
 <body>
 
@@ -786,7 +789,7 @@ footer a{color:var(--ink-soft)}
       optional and nothing needs soldering.</li>
       <li><strong>Flash the firmware.</strong> Chrome or Edge, plug the board in
       over USB, press the button below and pick the serial port. About a minute.
-      <div class="cta"><a class="btn primary" href="#" id="flash-btn">Flash Ivy AI {{VERSION}}</a></div>
+      <div class="cta"><a class="btn primary" href="#" id="flash-btn"{{FLASH_CLICK}}>Flash Ivy AI {{VERSION}}</a></div>
       <p class="built" id="flash-note">The installer is wired up by the Pages
       build; on a local preview this button is inert.</p></li>
       <li><strong>Put the models on the card.</strong> Download
@@ -1056,8 +1059,7 @@ python tools/sd_put.py --manifest --only /llm/</code></pre>
       language model and the voice all run on the chip; none of them calls out,
       because none of them can.</p></div>
       <div class="card"><h3>This page</h3><p>Talks to your board over Web Serial,
-      inside your browser. No analytics, no cookies, no fonts from anybody else.
-      On load it fetches nothing; opening Install loads the flashing tool.</p></div>
+      inside your browser. {{COUNTER_PRIVACY}}</p></div>
     </div>
 
     <div class="note">
